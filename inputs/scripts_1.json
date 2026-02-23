@@ -1,0 +1,42 @@
+[
+  {
+    "type": "text",
+    "content": "Chào mừng đến với Khóa học Python cơ bản!",
+    "speech": "Xin chào và chào mừng tất cả các bạn đến với khóa học lập trình Python cơ bản của chúng ta! Tôi là Vũ Nghi Xuân, và tôi rất vui được đồng hành cùng các bạn trên hành trình khám phá thế giới lập trình đầy thú vị này. Python là một ngôn ngữ lập trình mạnh mẽ, linh hoạt và cực kỳ dễ học, rất phù hợp cho những người mới bắt đầu. Trong video này, chúng ta sẽ cùng nhau tìm hiểu những khái niệm cốt lõi đầu tiên để bạn có thể bắt đầu viết những dòng code Python đầu tiên của mình!"
+  },
+  {
+    "type": "text",
+    "content": "Python là gì? Tại sao nên học Python?",
+    "speech": "Vậy Python là gì? Đơn giản mà nói, Python là một ngôn ngữ lập trình đa năng, được sử dụng rộng rãi trong rất nhiều lĩnh vực như phát triển web, phân tích dữ liệu, trí tuệ nhân tạo, tự động hóa, và nhiều hơn nữa. Nó nổi tiếng với cú pháp rõ ràng, dễ đọc, giúp chúng ta tập trung vào logic của chương trình hơn là phải lo lắng về những chi tiết phức tạp của ngôn ngữ. Chính điều này làm cho Python trở thành lựa chọn tuyệt vời cho những ai muốn bắt đầu học lập trình, giúp bạn nhanh chóng xây dựng các ứng dụng thực tế."
+  },
+  {
+    "type": "code",
+    "content": "# Chương trình Python đầu tiên của bạn!\nprint('Hello, World!')",
+    "speech": "Để bắt đầu, chúng ta hãy viết chương trình Python đầu tiên – một chương trình kinh điển mang tên 'Hello, World!'. Các bạn chỉ cần gõ dòng lệnh này vào trình soạn thảo code hoặc môi trường phát triển tích hợp (IDE) của mình: 'print' mở ngoặc tròn, dấu nháy đơn hoặc nháy kép, chuỗi ký tự 'Hello, World!', đóng nháy, đóng ngoặc. Hàm 'print()' là một hàm có sẵn trong Python, dùng để hiển thị nội dung bạn muốn ra màn hình console. Sau khi chạy, bạn sẽ thấy dòng chữ 'Hello, World!' xuất hiện. Đơn giản phải không nào? Đây là bước đầu tiên để thấy code của bạn hoạt động và tương tác với máy tính."
+  },
+  {
+    "type": "text",
+    "content": "Biến (Variables) trong Python: Lưu trữ dữ liệu",
+    "speech": "Tiếp theo, chúng ta sẽ làm quen với một khái niệm cực kỳ quan trọng trong lập trình: biến (variables). Biến giống như những chiếc hộp nhỏ mà chúng ta dùng để lưu trữ dữ liệu tạm thời trong bộ nhớ của chương trình. Trong Python, việc khai báo và sử dụng biến rất đơn giản và linh hoạt. Bạn không cần phải chỉ định kiểu dữ liệu trước, Python sẽ tự động nhận diện dựa trên giá trị bạn gán. Ví dụ, chúng ta có thể tạo một biến tên là 'ten' và gán cho nó giá trị là một chuỗi ký tự, hoặc một biến 'tuoi' với giá trị là một số nguyên. Đây là cách cơ bản để chúng ta làm việc và quản lý dữ liệu trong chương trình của mình."
+  },
+  {
+    "type": "code",
+    "content": "ten = 'Anh Tester'\ntuoi = 30\n\nprint('Tên của tôi là:', ten)\nprint('Tôi năm nay', tuoi, 'tuổi.')",
+    "speech": "Hãy nhìn vào ví dụ này để hiểu rõ hơn về cách sử dụng biến. Chúng ta gán chuỗi ký tự 'Anh Tester' vào biến 'ten' và số nguyên 30 vào biến 'tuoi'. Sau đó, chúng ta sử dụng lại hàm 'print()' để in giá trị của từng biến ra màn hình, kèm theo một số văn bản mô tả để dễ hiểu. Khi bạn chạy đoạn code này, bạn sẽ thấy 'Tên của tôi là: Anh Tester' xuất hiện ở một dòng và 'Tôi năm nay 30 tuổi.' xuất hiện ở dòng tiếp theo. Điều này cho thấy cách chúng ta có thể lưu trữ và truy xuất dữ liệu một cách dễ dàng và trực quan. Python tự động hiểu 'Anh Tester' là một chuỗi (string) và 30 là một số nguyên (integer)."
+  },
+  {
+    "type": "text",
+    "content": "Phép toán cơ bản trong Python",
+    "speech": "Ngoài việc lưu trữ dữ liệu, Python còn cho phép chúng ta thực hiện các phép toán số học cơ bản một cách dễ dàng và hiệu quả. Các toán tử như cộng (+), trừ (-), nhân (*), chia (/) đều hoạt động như bạn mong đợi, tương tự như trong toán học thông thường. Điều này rất hữu ích khi chúng ta cần thực hiện các tính toán phức tạp hơn hoặc đơn giản là xử lý các giá trị số trong chương trình của mình. Python cung cấp một nền tảng vững chắc cho các phép tính toán, từ đơn giản đến phức tạp."
+  },
+  {
+    "type": "code",
+    "content": "so_a = 10\nso_b = 5\n\ntong = so_a + so_b\nhieu = so_a - so_b\ntich = so_a * so_b\nthuong = so_a / so_b\n\nprint('Tổng của A và B:', tong)\nprint('Hiệu của A và B:', hieu)\nprint('Tích của A và B:', tich)\nprint('Thương của A và B:', thuong)",
+    "speech": "Hãy xem đoạn code ví dụ này để minh họa các phép toán. Chúng ta khởi tạo hai biến 'so_a' với giá trị 10 và 'so_b' với giá trị 5. Sau đó, chúng ta thực hiện các phép cộng, trừ, nhân và chia giữa 'so_a' và 'so_b', rồi lưu kết quả vào các biến 'tong', 'hieu', 'tich' và 'thuong' tương ứng. Cuối cùng, chúng ta in các kết quả này ra màn hình, kèm theo một mô tả ngắn gọn để dễ hiểu hơn. Khi chạy, bạn sẽ thấy 'Tổng của A và B: 15', 'Hiệu của A và B: 5', 'Tích của A và B: 50', và 'Thương của A và B: 2.0'. Điều này minh họa cách Python xử lý các phép toán số học một cách trực quan và mạnh mẽ, cung cấp kết quả chính xác cho các tính toán của bạn."
+  },
+  {
+    "type": "text",
+    "content": "Kết thúc buổi học đầu tiên: Tiếp theo là gì?",
+    "speech": "Và đó là những bước khởi đầu rất quan trọng trong hành trình học Python của chúng ta! Trong buổi học này, chúng ta đã tìm hiểu Python là gì, cách in 'Hello, World!' để bắt đầu, làm quen với biến để lưu trữ dữ liệu, và thực hiện các phép toán số học cơ bản. Hãy thực hành các ví dụ này trên máy tính của bạn ngay lập tức. Việc thực hành là chìa khóa để nắm vững kiến thức và xây dựng tư duy lập trình. Đừng ngần ngại thử nghiệm và thay đổi code để xem điều gì sẽ xảy ra. Hẹn gặp lại các bạn trong video tiếp theo, nơi chúng ta sẽ khám phá sâu hơn về các kiểu dữ liệu nâng cao và cấu trúc điều khiển trong Python. Chúc các bạn học tốt và hẹn gặp lại!"
+  }
+]
