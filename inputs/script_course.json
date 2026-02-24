@@ -1,32 +1,20 @@
 [
   {
-    "type": "text",
-    "content": "Giới thiệu về XLWings",
-    "speech": "Xin chào mọi người, hôm nay chúng ta sẽ tìm hiểu về XLWings, một công cụ giúp kết nối Python với Excel. XLWings là một thư viện Python mở nguồn, cho phép chúng ta tự động hóa các nhiệm vụ trong Excel bằng cách sử dụng mã Python."
+    "scene_id": 1,
+    "type": "code",
+    "file_name": "calculator.py",
+    "content": "def add(a, b):\n    return a + b\n\nprint(add(5, 10))",
+    "speech": "Chào mừng các bạn, hôm nay chúng ta sẽ học cách tạo một hàm cộng đơn giản trong Python.",
+    "terminal_output": "15",
+    "image_desc": "Mô tả: Một biểu tượng Python 3D màu xanh vàng rực rỡ trên nền tối."
   },
   {
-    "type": "text",
-    "content": "Cài đặt XLWings",
-    "speech": "Để bắt đầu sử dụng XLWings, bạn cần cài đặt nó thông qua pip, công cụ quản lý gói của Python. Bạn có thể thực hiện lệnh 'pip install xlwings' trong terminal hoặc command prompt của mình."
-  },
-  {
-    "type": "text",
-    "content": "Kết nối với Excel",
-    "speech": "Sau khi cài đặt, bạn cần kết nối với Excel bằng cách mở một workbook mới trong Excel. Sau đó, bạn có thể sử dụng mã Python để điều khiển workbook này. Ví dụ, bạn có thể sử dụng lệnh 'import xlwings as xw' để nhập thư viện XLWings vào dự án của mình."
-  },
-  {
-    "type": "text",
-    "content": "Tạo và chỉnh sửa workbook",
-    "speech": "Với XLWings, bạn có thể tạo mới hoặc chỉnh sửa một workbook đã có. Ví dụ, bạn có thể sử dụng lệnh 'wb = xw.Workbook()' để tạo một workbook mới. Sau đó, bạn có thể sử dụng các phương thức như 'wb.sheets' để truy cập vào các sheet trong workbook."
-  },
-  {
-    "type": "text",
-    "content": "Thực hiện các hoạt động trên dữ liệu",
-    "speech": "XLWings cho phép bạn thực hiện các hoạt động trên dữ liệu trong workbook, chẳng hạn như đọc và ghi dữ liệu. Ví dụ, bạn có thể sử dụng lệnh 'sheet.range('A1').value' để đọc giá trị tại ô A1 trong sheet. Bạn cũng có thể sử dụng lệnh 'sheet.range('A1').value = 'Hello World'' để ghi giá trị 'Hello World' vào ô A1."
-  },
-  {
-    "type": "text",
-    "content": "Kết luận",
-    "speech": "Tóm lại, XLWings là một công cụ mạnh mẽ giúp kết nối Python với Excel. Với XLWings, bạn có thể tự động hóa các nhiệm vụ trong Excel bằng cách sử dụng mã Python. Chúng tôi hy vọng qua bài học này, bạn đã có cái nhìn tổng quan về cách sử dụng XLWings và sẵn sàng để ứng dụng nó trong dự án của mình."
+    "scene_id": 2,
+    "type": "ui_guide",
+    "file_name": "VS Code Settings",
+    "content": "Mở tổ hợp phím Ctrl + Comma để vào cài đặt",
+    "speech": "Sau khi viết xong code, chúng ta cần cấu hình môi trường. Hãy nhấn Ctrl dấu phẩy nhé.",
+    "terminal_output": "Settings opened.",
+    "image_desc": "Mô tả: Giao diện bảng cài đặt của Visual Studio Code với ánh sáng neon xanh."
   }
 ]

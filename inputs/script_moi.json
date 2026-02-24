@@ -1,0 +1,58 @@
+[
+  {
+    "type": "ui_guide",
+    "file_name": "INTRO",
+    "content": "- Hàm (Function) là gì?\n- Tại sao cần dùng hàm để code \"ngăn nắp\" hơn?\n- Cấu trúc cơ bản của hàm `def`.",
+    "speech": "Chào Vũ, sẵn sàng cho một chủ đề cực kỳ hay ho trong Python chưa? Hôm nay chúng ta sẽ cùng \"phù phép\" với các hàm `def`! Nghe có vẻ phức tạp nhưng thực ra cực kỳ dễ hiểu, và nó sẽ giúp code của Vũ \"ngăn nắp\" hơn rất nhiều đó!",
+    "terminal_output": "Bắt đầu học về Hàm (Function)..."
+  },
+  {
+    "type": "code",
+    "file_name": "first_function.py",
+    "content": "def chao_vu():\n    print(\"Chào Vũ! Bạn đã tạo hàm đầu tiên thành công rồi đó!\")\n\nprint(\"--- Chương trình bắt đầu ---\")\nchao_vu()\nprint(\"--- Chương trình kết thúc ---\")",
+    "speech": "Đây là cấu trúc cơ bản nhất của một hàm đó Vũ. Từ khóa `def` để định nghĩa, sau đó là tên hàm, cặp ngoặc `()` và dấu hai chấm `:`. Các lệnh bên trong hàm phải thụt vào đầu dòng nhé. Để chạy hàm, mình chỉ cần gọi tên nó như thế này thôi!",
+    "terminal_output": "--- Chương trình bắt đầu ---\nChào Vũ! Bạn đã tạo hàm đầu tiên thành công rồi đó!\n--- Chương trình kết thúc ---"
+  },
+  {
+    "type": "ui_guide",
+    "file_name": "DASHBOARD",
+    "content": "- Tham số (Parameters) là gì?\n- Cách truyền dữ liệu vào hàm.\n- Hàm trở nên linh hoạt và đa năng hơn với tham số.",
+    "speech": "Giờ anh em thử nghĩ nhé, nếu mình muốn hàm `chao_vu` chào một ai đó khác ngoài mọi người thì sao? Phải sửa lại hàm à? Không! Chúng ta sẽ dùng Tham số (Parameters) để làm hàm \"đa năng\" hơn!",
+    "terminal_output": "Sử dụng Tham số (Parameters) để hàm linh hoạt hơn..."
+  },
+  {
+    "type": "code",
+    "file_name": "greeting_function.py",
+    "content": "def chao_ai_do(ten):\n    print(f\"Chào {ten}! Rất vui được gặp bạn!\")\n\nprint(\"--- Các lời chào ---\")\nchao_ai_do(\"Vũ\")\nchao_ai_do(\"Khoa\")\nchao_ai_do(\"Hương\")\nprint(\"--- Kết thúc lời chào ---\")",
+    "speech": "Thấy chưa, mình thêm `ten` vào cặp ngoặc `()` khi định nghĩa hàm. Khi gọi hàm, mình truyền giá trị cho `ten` vào. Mỗi lần gọi, hàm sẽ chào một người khác nhau! Quá tiện lợi phải không Vũ?",
+    "terminal_output": "--- Các lời chào ---\nChào Vũ! Rất vui được gặp bạn!\nChào Khoa! Rất vui được gặp bạn!\nChào Hương! Rất vui được gặp bạn!\n--- Kết thúc lời chào ---"
+  },
+  {
+    "type": "code",
+    "file_name": "multi_param_function.py",
+    "content": "def in_thong_tin(ten, tuoi, thanh_pho):\n    print(f\"Tên: {ten}\")\n    print(f\"Tuổi: {tuoi}\")\n    print(f\"Thành phố: {thanh_pho}\")\n    print(\"-\" * 20)\n\nprint(\"--- Thông tin bạn bè ---\")\nin_thong_tin(\"Vũ\", 25, \"Hà Nội\")\nin_thong_tin(\"Lan\", 30, \"Đà Nẵng\")\nprint(\"--- Hết thông tin ---\")",
+    "speech": "Vũ cũng có thể truyền nhiều tham số vào một hàm, chỉ cần ngăn cách chúng bằng dấu phẩy `,`. Cứ tưởng tượng như Vũ đang điền vào một biểu mẫu vậy, mỗi tham số là một ô thông tin cần điền.",
+    "terminal_output": "--- Thông tin bạn bè ---\nTên: Vũ\nTuổi: 25\nThành phố: Hà Nội\n--------------------\nTên: Lan\nTuổi: 30\nThành phố: Đà Nẵng\n--------------------\n--- Hết thông tin ---"
+  },
+  {
+    "type": "ui_guide",
+    "file_name": "DASHBOARD",
+    "content": "- Từ khóa `return` là gì?\n- Hàm có thể \"trả về\" một giá trị.\n- Giá trị trả về có thể được lưu trữ hoặc sử dụng tiếp.",
+    "speech": "Các hàm mình vừa học chỉ in ra màn hình thôi, nhưng nhiều lúc mình muốn hàm tính toán gì đó rồi trả lại kết quả để mình dùng cho việc khác thì sao? Đó là lúc từ khóa `return` xuất hiện!",
+    "terminal_output": "Hàm trả về giá trị với `return`..."
+  },
+  {
+    "type": "code",
+    "file_name": "return_function.py",
+    "content": "def tinh_tong(so1, so2):\n    tong = so1 + so2\n    return tong\n\nprint(\"--- Tính toán với hàm ---\")\nket_qua1 = tinh_tong(10, 5)\nprint(f\"10 + 5 = {ket_qua1}\")\n\nket_qua2 = tinh_tong(100, 200)\nprint(f\"100 + 200 = {ket_qua2}\")\n\n# Có thể dùng trực tiếp mà không cần biến trung gian\nprint(f\"20 + 30 = {tinh_tong(20, 30)}\")\nprint(\"--- Kết thúc tính toán ---\")",
+    "speech": "Ở đây, hàm `tinh_tong` tính tổng hai số và dùng `return tong` để gửi kết quả `tong` ra ngoài. Mình có thể lưu kết quả này vào một biến mới, hoặc dùng trực tiếp luôn. Rất linh hoạt phải không Vũ?",
+    "terminal_output": "--- Tính toán với hàm ---\n10 + 5 = 15\n100 + 200 = 300\n20 + 30 = 50\n--- Kết thúc tính toán ---"
+  },
+  {
+    "type": "ui_guide",
+    "file_name": "SUMMARY",
+    "content": "- **Tái sử dụng code:** Viết một lần, dùng nhiều lần, tiết kiệm công sức.\n- **Tổ chức code:** Giúp code dễ đọc, dễ quản lý hơn, đặc biệt với dự án lớn.\n- **Tránh lặp lại (DRY - Don't Repeat Yourself):** Không cần viết đi viết lại cùng một đoạn code.\n- **Dễ debug:** Khi có lỗi, dễ dàng tìm và sửa trong từng hàm nhỏ.",
+    "speech": "Đó Vũ thấy chưa, hàm `def` cực kỳ mạnh mẽ và quan trọng trong Python! Nó giúp chúng ta biến những đoạn code dài thành các khối nhỏ, dễ quản lý và tái sử dụng. Cứ tưởng tượng như Vũ có một hộp công cụ, mỗi công cụ là một hàm giải quyết một vấn đề cụ thể vậy. Nắm vững cái này là Vũ lên trình lắm đó!",
+    "terminal_output": "Hàm `def` - Người bạn thân của lập trình viên!"
+  }
+]

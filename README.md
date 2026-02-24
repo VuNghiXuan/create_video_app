@@ -1,45 +1,54 @@
-AI Automation Pipeline.
+🎓 AI Coding Course Generator
+Hệ thống tự động chuyển đổi kịch bản JSON thành video bài giảng lập trình chuyên nghiệp với giao diện mô phỏng Visual Studio Code và giảng viên AI.
 
-Dưới đây là kiến thức nền tảng và các công cụ bạn cần để xây dựng:
+📁 Cấu trúc thư mục
+assets/: Chứa hình ảnh nhân vật giảng viên (lecturer.png, avatar_male.png,...).
 
-1. Quy trình (Pipeline) tự động hóa
-Một video khóa học code thường gồm 3 thành phần chính: Script (Kịch bản) -> Code & Demo -> Voice & Visual.
+fonts/: Chứa các font chữ lập trình (Consolas) để render giao diện code.
 
-Bước 1 (LLM - GPT/Claude/Gemini): Nhận chủ đề (ví dụ: "Hướng dẫn React Hooks"). AI sẽ viết kịch bản chi tiết, phân đoạn (Scene) và cung cấp các đoạn code mẫu.
+inputs/: Nơi chứa các file kịch bản JSON (ví dụ: script_moi.json).
 
-Bước 2 (Code Highlighting/Rendering): Sử dụng các thư viện như Pygments (Python) hoặc Shiki để biến code thô thành giao diện code đẹp (giống trong VS Code).
+outputs/: Video thành phẩm sau khi render (.mp4).
 
-Bước 3 (TTS - Text to Speech): Sử dụng FPT AI, Viettel AI (giọng Việt rất tốt) hoặc OpenAI TTS để chuyển kịch bản thành giọng đọc.
+scripts/: Các module xử lý lõi (Render code, TTS, Video Core).
 
-Bước 4 (Video Editing Automation): Đây là bước quan trọng nhất để ghép tất cả lại.
+main.py: File thực thi chính của chương trình.
 
-2. Các công cụ lập trình (Tech Stack) khuyến nghị
-Vì Vũ đang dùng Python, đây là các thư viện "trấn phái":
+🚀 Tính năng chính
+VS Code Simulation: Mô phỏng màn hình soạn thảo với đầy đủ Line Numbers và Syntax Highlighting.
 
-MoviePy (Python): Thư viện mạnh nhất để cắt, ghép, chèn hiệu ứng, chạy chữ vào video bằng code.
+Dynamic Avatar: Giảng viên AI có hiệu ứng nhún nhảy (bobbing) và mấp máy môi theo lời thoại.
 
-Remotion (React): Nếu bạn giỏi JavaScript, đây là công cụ đỉnh nhất hiện nay để tạo video bằng React dữ liệu động (rất hợp với khóa học code).
+Smart Timing: Tự động ngắt nghỉ khi chạy chữ dựa trên dấu câu (dấu chấm, dấu phẩy) để tăng trải nghiệm học.
 
-Manim (Python): Nếu bạn muốn video có các hiệu ứng toán học/logic lập trình cực đẹp như kênh 3Blue1Brown.
+Terminal Execution: Mô phỏng quá trình chạy code và hiển thị kết quả ở Terminal phía dưới.
 
-FFmpeg: "Ông trùm" cuối để render và nén video.
+🛠 Cài đặt
+Trước tiên, hãy đảm bảo mày đã cài đặt các thư viện cần thiết:
 
-3. Kiến trúc tham khảo cho App của Vũ
-Vũ có thể tích hợp thẳng vào con Bot hiện tại với logic như sau:
+Bash
+pip install -r requirements.txt
+Lưu ý: Yêu cầu Python 3.8+ và ImageMagick (nếu dùng MoviePy).
 
-Input: User nhập "Tạo video bài 1: Biến trong Python".
+📖 Cách sử dụng
+Chuẩn bị kịch bản trong thư mục inputs/ dưới định dạng JSON.
 
-Logic Task: AI Agent bóc tách nội dung -> Gen ra file .md (kịch bản) và file .py (code mẫu).
+Cấu hình môi trường trong file .env (nếu có).
 
-Video Service: * Gọi TTS để ra file audio.
+Chạy lệnh render:
 
-Dùng MoviePy tạo các slide bài giảng từ kịch bản.
+Bash
+python main.py
+📝 Định dạng kịch bản (JSON)
+Mỗi phân cảnh trong video được định nghĩa như sau:
 
-Dùng thư viện Codedemo hoặc tự viết script chụp ảnh màn hình code.
-
-Assembly: Ghép Audio + Slide + Code demo thành video hoàn chỉnh.
-
-4. Thách thức với video dài 10-15 phút
-Thời gian render: Video 15 phút có thể mất 30-60 phút để render trên máy cá nhân. Vũ nên nghiên cứu dùng Cloud Render (AWS EC2 hoặc Google Cloud Run).
-
-Sự đơn điệu: Video code 15 phút chỉ có chữ sẽ rất chán. Vũ cần logic để chèn thêm các đoạn "B-roll" (video minh họa) hoặc chuyển cảnh (transition) linh hoạt.
+JSON
+{
+  "type": "code",
+  "file_name": "hello.py",
+  "content": "print('Chào Vũ!')",
+  "speech": "Bây giờ mình sẽ in ra màn hình dòng chữ Chào Vũ nhé.",
+  "terminal_output": "Chào Vũ!"
+}
+⚖️ License
+Dự án được phát triển bởi Vũ. Vui lòng không re-up khi chưa xin phép!
