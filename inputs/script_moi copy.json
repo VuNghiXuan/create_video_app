@@ -1,0 +1,24 @@
+[
+  
+  {
+    "type": "ui_guide",
+    "file_name": "DASHBOARD",
+    "content": "- Từ khóa `return` là gì?\n- Hàm có thể \"trả về\" một giá trị.\n- Giá trị trả về có thể được lưu trữ hoặc sử dụng tiếp.",
+    "speech": "Các hàm mình vừa học chỉ in ra màn hình thôi, nhưng nhiều lúc mình muốn hàm tính toán gì đó rồi trả lại kết quả để mình dùng cho việc khác thì sao? Đó là lúc từ khóa `return` xuất hiện!",
+    "terminal_output": "Hàm trả về giá trị với `return`..."
+  },
+  {
+    "type": "code",
+    "file_name": "return_function.py",
+    "content": "def tinh_tong(so1, so2):\n    tong = so1 + so2\n    return tong\n\nprint(\"--- Tính toán với hàm ---\")\nket_qua1 = tinh_tong(10, 5)\nprint(f\"10 + 5 = {ket_qua1}\")\n\nket_qua2 = tinh_tong(100, 200)\nprint(f\"100 + 200 = {ket_qua2}\")\n\n# Có thể dùng trực tiếp mà không cần biến trung gian\nprint(f\"20 + 30 = {tinh_tong(20, 30)}\")\nprint(\"--- Kết thúc tính toán ---\")",
+    "speech": "Ở đây, hàm `tinh_tong` tính tổng hai số và dùng `return tong` để gửi kết quả `tong` ra ngoài. Mình có thể lưu kết quả này vào một biến mới, hoặc dùng trực tiếp luôn. Rất linh hoạt phải không Vũ?",
+    "terminal_output": "--- Tính toán với hàm ---\n10 + 5 = 15\n100 + 200 = 300\n20 + 30 = 50\n--- Kết thúc tính toán ---"
+  },
+  {
+    "type": "ui_guide",
+    "file_name": "SUMMARY",
+    "content": "- **Tái sử dụng code:** Viết một lần, dùng nhiều lần, tiết kiệm công sức.\n- **Tổ chức code:** Giúp code dễ đọc, dễ quản lý hơn, đặc biệt với dự án lớn.\n- **Tránh lặp lại (DRY - Don't Repeat Yourself):** Không cần viết đi viết lại cùng một đoạn code.\n- **Dễ debug:** Khi có lỗi, dễ dàng tìm và sửa trong từng hàm nhỏ.",
+    "speech": "Đó Vũ thấy chưa, hàm `def` cực kỳ mạnh mẽ và quan trọng trong Python! Nó giúp chúng ta biến những đoạn code dài thành các khối nhỏ, dễ quản lý và tái sử dụng. Cứ tưởng tượng như Vũ có một hộp công cụ, mỗi công cụ là một hàm giải quyết một vấn đề cụ thể vậy. Nắm vững cái này là Vũ lên trình lắm đó!",
+    "terminal_output": "Hàm `def` - Người bạn thân của lập trình viên!"
+  }
+]

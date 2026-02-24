@@ -3,151 +3,213 @@ import numpy as np
 import textwrap
 import math
 import re
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from moviepy.editor import VideoClip
+from .templates import FileVisualizer
 
-# --- 1. SETUP BẢNG MÀU VS CODE (THEME DARK+) ---
+
+# --- 1. SETUP BẢNG MÀU CHUẨN VS CODE ---
 COLORS = {
-    "keyword": (197, 134, 192),  # Tím
-    "function": (220, 220, 170), # Vàng
-    "string": (206, 145, 120),   # Cam đất
-    "comment": (106, 153, 85),   # Xanh lá
-    "number": (181, 206, 168),   # Xanh nhạt
-    "default": (212, 212, 212),  # Trắng xám
-    "bg_dark": (30, 30, 30),     # Nền Editor
-    "line_num": (133, 133, 133), # Số dòng
-    "sub_bg": (0, 0, 0, 160)     # Nền phụ đề
+    "keyword": (197, 134, 192),
+    "function": (220, 220, 170),
+    "string": (206, 145, 120),
+    "comment": (106, 153, 85),
+    "number": (181, 206, 168),
+    "default": (212, 212, 212),
+    "bg_dark": (30, 30, 30),
+    "line_num": (133, 133, 133),
+    "sub_bg": (0, 0, 0, 180),
+    "cursor": (0, 122, 204),
+    "term_bg": (12, 12, 12),
+    "hl_line": (0, 122, 204, 80), 
+    "hl_border": (0, 122, 204, 255) 
 }
 
+
+
 def get_fonts():
+    # Nhớ kiểm tra đường dẫn font trên máy mày nhé Vũ
+    font_path = "C:/Windows/Fonts/arial.ttf" 
     try:
-        paths = {
-            "mono": "C:/Windows/Fonts/consola.ttf",
-            "reg": "C:/Windows/Fonts/arial.ttf",
-            "bold": "C:/Windows/Fonts/arialbd.ttf"
-        }
         return {
-            "mono": ImageFont.truetype(paths["mono"], 24),
-            "small": ImageFont.truetype(paths["reg"], 18),
-            "bold": ImageFont.truetype(paths["bold"], 40),
-            "reg": ImageFont.truetype(paths["reg"], 28)
+            "code": ImageFont.truetype(font_path, 22), 
+            "term": ImageFont.truetype(font_path, 18), 
+            "sub": ImageFont.truetype(font_path, 26),
+            "title": ImageFont.truetype(font_path, 16)
         }
     except:
         f = ImageFont.load_default()
-        return {"mono": f, "small": f, "bold": f, "reg": f}
+        return {"code": f, "term": f, "sub": f, "title": f}
 
-# --- 2. HÀM TÍNH TOÁN TIẾN TRÌNH CÓ NGẮT NGHỈ (CHỐNG LỖI) ---
-def get_progress_with_pauses(t, duration, text):
-    if not text or text == "None": return 0
-    pause_chars = ['.', '!', '?', ',', ':']
-    total_len = len(text)
+def draw_smart_code(draw, text, x, y, font, is_highlighted=False):
+    # --- BƯỚC 1: CLEAN DATA (Fix lỗi tràn chữ do JSON sai định dạng) ---
+    # Nếu text là list ['a', 'b'], biến nó thành chuỗi "a, b"
+    if isinstance(text, list):
+        text = ", ".join([str(i) for i in text])
     
-    # 85% thời gian để hiện chữ, 15% để dừng lại cho người xem ngấm
-    active_time = duration * 0.85
-    if t >= active_time: return total_len
+    text = str(text).strip()
+    if not text and not is_highlighted: return y
     
-    raw_progress = t / active_time
-    # Hàm pow giúp chữ chạy nhanh lúc đầu và chậm dần về cuối (nhấn nhá)
-    smooth_progress = math.pow(raw_progress, 0.8)
+    # --- BƯỚC 2: TỰ ĐỘNG BẺ DÒNG (WRAP) ---
+    # Giảm width xuống 60 để chữ to rõ và không bao giờ chạm mép phải
+    wrapped_lines = textwrap.wrap(text, width=60) 
     
-    curr_idx = int(smooth_progress * total_len)
-    
-    # Nếu gặp dấu câu, khựng lại một chút (giữ nguyên index cũ)
-    if curr_idx < total_len and text[curr_idx] in pause_chars:
-        return curr_idx
-    return curr_idx
+    current_y = y
+    for line_idx, line in enumerate(wrapped_lines):
+        # Vẽ nền highlight (phủ hết các dòng con nếu dòng đó bị wrap)
+        if is_highlighted:
+            draw.rectangle([60, current_y - 2, 1220, current_y + 30], fill=COLORS["hl_line"]) 
+            draw.rectangle([50, current_y - 2, 55, current_y + 30], fill=COLORS["hl_border"]) 
 
-# --- 3. HÀM TÔ MÀU CÚ PHÁP & VẼ KHUNG ---
-def draw_highlighted_code(draw, text, x, y, font):
-    if not text: return
-    tokens = re.split(r'(\s+|\(|\)|\[|\]|\:|\"|\'|\=|\,)', text)
-    curr_x = x
-    keywords = ['def', 'import', 'from', 'if', 'else', 'return', 'for', 'while', 'in', 'as', 'with', 'print', 'f']
-    
-    for token in tokens:
-        if not token: continue
-        color = COLORS["default"]
-        if token.strip() in keywords: color = COLORS["keyword"]
-        elif token.startswith(('"', "'")) or token.endswith(('"', "'")): color = COLORS["string"]
-        elif token.isnumeric(): color = COLORS["number"]
+        # Tách từ để tô màu
+        tokens = re.split(r'(\s+|\(|\)|\[|\]|\:|\"|\'|\=|\,)', line)
+        temp_x = x + (30 if line_idx > 0 else 0) # Dòng wrap thì thụt lề vào 30px
         
-        draw.text((curr_x, y), token, font=font, fill=color)
-        curr_x += draw.textlength(token, font=font)
+        keywords = ['def', 'import', 'from', 'if', 'else', 'return', 'for', 'while', 'in', 'print', 'as']
+        
+        for token in tokens:
+            color = COLORS["default"]
+            if token.strip() in keywords: color = COLORS["keyword"]
+            
+            # Nếu là comment hoặc text hướng dẫn (có dấu # hoặc -) thì cho màu xanh lá
+            if line.strip().startswith(('#', '-')): color = COLORS["comment"]
+            
+            final_color = (255, 255, 255) if is_highlighted else color
+            draw.text((temp_x, current_y), token, font=font, fill=final_color)
+            temp_x += draw.textlength(token, font=font)
+        
+        current_y += 35 # Khoảng cách dòng thoáng hơn chút (35px)
+        
+    return current_y
 
-def draw_window_frame(draw, x1, y1, x2, y2, title="Visual Studio Code"):
-    draw.rectangle([x1+5, y1+5, x2+5, y2+5], fill=(10, 10, 10))
-    draw.rectangle([x1, y1, x2, y2], fill=COLORS["bg_dark"], outline=(60, 60, 60), width=1)
-    draw.rectangle([x1, y1, x2, y1+35], fill=(50, 50, 50))
-    for i, col in enumerate([(255, 95, 87), (255, 189, 46), (40, 201, 64)]):
-        draw.ellipse([x1+10+(i*20), y1+10, x1+22+(i*20), y1+22], fill=col)
-    fonts = get_fonts()
-    draw.text((x1 + 80, y1 + 8), title, font=fonts["small"], fill=(200, 200, 200))
+def draw_mouse_cursor(draw, x, y):
+    coords = [(x, y), (x, y + 20), (x + 15, y + 15)]
+    draw.polygon(coords, fill=(255, 255, 255), outline=(0, 0, 0))
 
-# --- 4. HÀM RENDER CHÍNH ---
+# --- 2. HÀM RENDER CHÍNH ---
 def render_scene_to_clip(scene_input, duration=10):
-    if isinstance(scene_input, list):
-        scene_data = scene_input[0] if len(scene_input) > 0 else {}
-    else:
-        scene_data = scene_input if scene_input is not None else {}
-
+    scene_data = scene_input[0] if isinstance(scene_input, list) else scene_input
     w, h = 1280, 720
-    stype = scene_data.get("type", "code")
-    speech_text = str(scene_data.get("speech", ""))
     fonts = get_fonts()
+    file_name = scene_data.get('file_name', 'script.py')
+    hl_config = scene_data.get('highlight_config', [])
+
+    # Khởi tạo các file mẫu Excel, word, txt, 
+    visualizer = FileVisualizer(COLORS)
 
     def make_frame(t):
-        frame_img = Image.new('RGB', (w, h), (15, 17, 26))
+        frame_img = Image.new('RGBA', (w, h), (18, 20, 25, 255))
         draw = ImageDraw.Draw(frame_img)
         
-        # --- A. AVATAR ĐỘNG ---
-        avatar_path = "assets/lecturer.png"
-        bobbing_y = math.sin(t * 3) * 8
-        if os.path.exists(avatar_path):
-            with Image.open(avatar_path).convert("RGBA") as avt:
-                avt.thumbnail((160, 160))
-                frame_img.paste(avt, (1100, int(560 + bobbing_y)), avt)
+        # Xác định dòng highlight tại giây t
+        current_hl_line = 0
+        for cfg in hl_config:
+            if cfg['start'] <= t <= cfg['end']:
+                current_hl_line = cfg['line']
+                break
+
+        # --- A. EDITOR ---
+        x1, y1, x2, y2 = 50, 40, 1230, 430
+        draw.rectangle([x1, y1, x2, y2], fill=COLORS["bg_dark"], outline=(60, 60, 60), width=2)
+        draw.rectangle([x1, y1, x2, y1+35], fill=(45, 45, 45)) 
+        draw.text(((x1+x2-100)/2, y1+8), file_name, font=fonts["title"], fill=(180, 180, 180))
+
+        content = str(scene_data.get("content", ""))
         
-        # --- B. SUBTITLES (LỜI THOẠI CHẠY CHỮ) ---
-        if speech_text:
-            chars_show = get_progress_with_pauses(t, duration, speech_text)
-            sub_lines = textwrap.wrap(speech_text[:chars_show], width=70)
-            # Vẽ nền mờ cho sub
-            draw.rectangle([150, 620, 1030, 710], fill=(0, 0, 0, 150))
-            for i, line in enumerate(sub_lines):
-                draw.text((170, 630 + i*30), line, font=fonts["reg"], fill=(255, 255, 200))
+        # Hiệu ứng hiện chữ dần
+        code_p = min(t / (duration * 0.4), 1.0)
+        visible_chars = int(len(content) * code_p)
+        current_lines = content[:visible_chars].split('\n')
 
-        # --- C. NỘI DUNG EDITOR ---
-        if stype == "code":
-            content = str(scene_data.get("content", ""))
-            file_name = str(scene_data.get("file_name", "main.py"))
-            draw_window_frame(draw, 50, 40, 1050, 430, title=file_name)
+        line_y = 90
+        # Chỉ lấy tối đa 8 dòng gốc, vì mỗi dòng gốc có thể bị wrap thành 2-3 dòng con
+        for i, line in enumerate(current_lines[:8]): 
+            line_num = i + 1
+            is_hl = (line_num == current_hl_line)
             
-            # Code chạy nhanh hơn speech một chút (60% duration đầu)
-            code_chars = int(len(content) * min(t / (duration * 0.6), 1.0))
-            lines = content[:code_chars].split('\n')
-            for i, line in enumerate(lines):
-                draw.text((65, 90 + i*35), str(i+1).rjust(2), font=fonts["mono"], fill=COLORS["line_num"])
-                draw_highlighted_code(draw, line, 110, 90 + i*35, fonts["mono"])
-
-            # Terminal xuất hiện sau khi gõ xong
-            if t > duration * 0.7:
-                term_y = 445
-                draw.rectangle([50, term_y, 1050, 600], fill=(5, 5, 10), outline=(50, 50, 60))
-                draw.text((70, term_y+10), f"PS C:\\Users\\Vũ> python {file_name}", font=fonts["mono"], fill=(200, 200, 200))
-                if t > duration * 0.85:
-                    out = str(scene_data.get("terminal_output", "Done."))
-                    draw.text((70, term_y+45), f">> {out}", font=fonts["mono"], fill=(80, 250, 120))
-
-        elif stype == "ui_guide":
-            guide_text = str(scene_data.get("content", ""))
-            draw_window_frame(draw, 80, 60, 1050, 600, title="Learning Dashboard")
-            draw.text((120, 120), "BÀI HỌC HÔM NAY:", font=fonts["bold"], fill=(0, 255, 255))
+            # Vẽ số dòng (cố định ở dòng đầu tiên của cụm wrap)
+            draw.text((70, line_y), str(line_num).rjust(2), font=fonts["code"], fill=COLORS["line_num"])
             
-            g_chars = get_progress_with_pauses(t, duration, guide_content := guide_text)
-            wrapped_g = textwrap.wrap(guide_content[:g_chars], width=45)
-            for i, wl in enumerate(wrapped_g):
-                draw.text((120, 200 + i*45), wl, font=fonts["reg"], fill=(255, 255, 255))
+            # Vẽ nội dung và cập nhật line_y cho dòng tiếp theo
+            line_y = draw_smart_code(draw, line, 110, line_y, fonts["code"], is_highlighted=is_hl)
+            
+            # Nếu vẽ xong mà line_y đã chạm đến khu vực Terminal (430) thì dừng luôn
+            if line_y > 400: break
 
-        return np.array(frame_img)
+        # --- B. TERMINAL ---
+        instruction_text = ""
+        if t > duration * 0.6:
+            term_x, term_y = 50, 450
+            draw.rectangle([term_x, term_y, term_x + 1180, term_y + 140], 
+                           fill=COLORS["term_bg"], outline=(70, 70, 90), width=1)
+            draw.text((term_x + 20, term_y + 10), "TERMINAL", font=fonts["title"], fill=(120, 120, 180))
+            
+            cmd = f"python {file_name}"
+            draw.text((term_x + 20, term_y + 40), f">>> {cmd}", font=fonts["term"], fill=(200, 200, 200))
+            
+            if t > duration * 0.8:
+                output = str(scene_data.get("terminal_output", "Success!"))
+                draw.text((term_x + 20, term_y + 70), output, font=fonts["term"], fill=(100, 255, 150))
+                instruction_text = "Kết quả đã hiển thị rồi nè anh em!"
+
+        # --- C. CHUỘT ---
+        if current_hl_line > 0:
+            mx, my = 85, 90 + (current_hl_line - 1) * 32
+        elif t > duration * 0.6:
+            mx, my = 100, 480
+        else:
+            mx, my = 1150, 650
+        draw_mouse_cursor(draw, mx, my)
+
+        # --- D. PHỤ ĐỀ ---
+        raw_speech = scene_data.get("speech", "")
+        display_speech = instruction_text if instruction_text else str(raw_speech)
+        
+        if display_speech.strip():
+            clean_text = display_speech.replace('\n', ' ')
+            wrapped_sub = textwrap.wrap(clean_text, width=65)
+            draw.rectangle([150, 610, 1130, 710], fill=COLORS["sub_bg"])
+            for i, s_line in enumerate(wrapped_sub[-2:]):
+                sw = draw.textlength(s_line, font=fonts["sub"])
+                txt_color = (200, 255, 200) if instruction_text else (255, 255, 220)
+                draw.text(((1280-sw)/2, 625 + i*38), s_line, font=fonts["sub"], fill=txt_color)
+
+        # --- PHẦN MỚI: GỌI MÔ PHỎNG FILE ---
+        # --- PHẦN MỚI: GỌI MÔ PHỎNG FILE ---
+        display_info = scene_data.get("display_file", {})
+        
+        # Luôn chuẩn bị một data mặc định nếu AI quên gửi để không bị trống bảng
+        if not display_info:
+            display_info = {"type": "excel", "data": {"values": {}, "colors": {}}}
+
+        f_type = display_info.get("type", "excel")
+        f_data = display_info.get("data", {})
+
+        # Ép kiểu dữ liệu Excel để không bao giờ bị bảng trắng
+        if f_type == "excel":
+            if not isinstance(f_data, dict): f_data = {}
+            if "values" not in f_data: f_data["values"] = {}
+            if "colors" not in f_data: f_data["colors"] = {}
+            
+            # MẸO: Nếu là data_large, mình giả lập vài ô cho đẹp
+            if "np.random" in content and not f_data["values"]:
+                 f_data["values"] = {"A105": "0.821", "B105": "0.432", "C105": "0.112"}
+                 f_data["viewport"] = {"start_row": 104, "start_col": "A"}
+
+        # LUÔN VẼ khung file để video không bị trống trải
+        visualizer.draw(
+            draw, 
+            file_type=f_type, 
+            data=f_data, 
+            x=850, y=100, 
+            font_title=fonts["title"], 
+            font_content=fonts["term"]
+        )
+        
+        # Mũi tên chỉ hiện khi bắt đầu có tác động (từ 30% thời lượng)
+        if t > duration * 0.3:
+            draw.text((810, 250), "===>", font=fonts["sub"], fill=(0, 255, 0))
+
+        return np.array(frame_img.convert('RGB'))
 
     return VideoClip(make_frame, duration=duration)
